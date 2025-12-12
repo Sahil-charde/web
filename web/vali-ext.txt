@@ -1,0 +1,94 @@
+index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Library Books</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .book {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+        .title { font-weight: bold; font-size: 18px; }
+        .author, .year { font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<h2>Library Books</h2>
+
+<div id="books">Loading...</div>
+
+<script>
+    fetch("library.xml")
+        .then(response => response.text())
+        .then(str => (new window.DOMParser()).parseFromString(str, "text/xml"))
+        .then(data => {
+            const books = data.getElementsByTagName("book");
+            let html = "";
+
+            for (let book of books) {
+                const title = book.getElementsByTagName("title")[0].textContent;
+                const author = book.getElementsByTagName("author")[0].textContent;
+                const year = book.getElementsByTagName("year")[0].textContent;
+
+                html += `
+                    <div class="book">
+                        <div class="title">${title}</div>
+                        <div class="author">Author: ${author}</div>
+                        <div class="year">Year: ${year}</div>
+                    </div>
+                `;
+            }
+
+            document.getElementById("books").innerHTML = html;
+        })
+        .catch(err => {
+            document.getElementById("books").textContent =
+                "Error loading XML. Run with a local server if using Chrome.";
+        });
+</script>
+
+</body>
+</html>
+
+
+
+library.dtd
+
+<!ELEMENT library (book+)>
+<!ELEMENT book (title, author, year)>
+<!ATTLIST book id ID #REQUIRED>
+<!ELEMENT title (#PCDATA)>
+<!ELEMENT author (#PCDATA)>
+<!ELEMENT year (#PCDATA)>
+
+
+library.xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE library SYSTEM "library.dtd">
+<library>
+    <book id="b1">
+        <title>Introduction to Algorithms</title>
+        <author>Thomas H. Cormen</author>
+        <year>2009</year>
+    </book>
+
+    <book id="b2">
+        <title>Clean Code</title>
+        <author>Robert C. Martin</author>
+        <year>2008</year>
+    </book>
+
+    <book id="b3">
+        <title>Design Patterns</title>
+        <author>Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides</author>
+        <year>1994</year>
+    </book>
+</library>
+

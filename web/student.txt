@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student JSON Example</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        #output {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Details</h2>
+<div id="output"></div>
+
+<script>
+// JSON file ko fetch se load karna
+fetch("students.json")
+  .then(response => response.json())
+  .then(data => {
+
+    var out = "";
+
+    // students print karna
+    for (var i = 0; i < data.students.length; i++) {
+      out += "<b>Name:</b> " + data.students[i].name + "<br>";
+      out += "<b>Roll No:</b> " + data.students[i].rollno + "<br>";
+      out += "<b>Course:</b> " + data.students[i].course + "<br><br>";
+    }
+
+    document.getElementById("output").innerHTML = out;
+
+  });
+</script>
+
+</body>
+</html>
+
+
+
+students.json
+
+{
+  "students": [
+    { "name": "Sahil",  "rollno": 1, "course": "CS" },
+    { "name": "Bharti", "rollno": 2, "course": "IT" },
+    { "name": "Aman",   "rollno": 3, "course": "MECH" },
+    { "name": "Riya",   "rollno": 4, "course": "ENTC" },
+    { "name": "Karan",  "rollno": 5, "course": "CIVIL" }
+  ]
+}
+
+
+
+
+
+
+
+
+6th practical
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie JSON Example</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        #output {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Movie Details</h2>
+<div id="output"></div>
+
+<script>
+fetch("movies.json")
+  .then(response => response.json())
+  .then(data => {
+
+    var out = "";
+
+    for (var i = 0; i < data.movies.length; i++) {
+      out += "<b>Title:</b> " + data.movies[i].title + "<br>";
+      out += "<b>Year:</b> " + data.movies[i].year + "<br>";
+      out += "<b>Genre:</b> " + data.movies[i].genre + "<br><br>";
+    }
+
+    document.getElementById("output").innerHTML = out;
+
+  });
+</script>
+
+</body>
+</html>
+
+
+movies.json
+
+{
+  "movies": [
+    { "title": "Inception", "year": 2010, "genre": "Sci-Fi" },
+    { "title": "Interstellar", "year": 2014, "genre": "Sci-Fi" },
+    { "title": "Avengers", "year": 2012, "genre": "Action" },
+    { "title": "Joker", "year": 2019, "genre": "Drama" },
+    { "title": "KGF", "year": 2018, "genre": "Action" }
+  ]
+}
+
+
+7th
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product JSON Example</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        #output {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Product Details</h2>
+<div id="output"></div>
+
+<script>
+fetch("products.json")
+  .then(response => response.json())
+  .then(data => {
+
+    var out = "";
+
+    for (var i = 0; i < data.products.length; i++) {
+      out += "<b>Name:</b> " + data.products[i].name + "<br>";
+      out += "<b>Price:</b> " + data.products[i].price + "<br>";
+      out += "<b>Category:</b> " + data.products[i].category + "<br><br>";
+    }
+
+    document.getElementById("output").innerHTML = out;
+
+  });
+</script>
+
+</body>
+</html>
+
+
+products.json
+
+{
+  "products": [
+    { "name": "Laptop", "price": 55000, "category": "Electronics" },
+    { "name": "Headphones", "price": 1500, "category": "Accessories" },
+    { "name": "Chair", "price": 2500, "category": "Furniture" },
+    { "name": "Watch", "price": 1200, "category": "Fashion" },
+    { "name": "Keyboard", "price": 700, "category": "Electronics" }
+  ]
+}
+
+
+

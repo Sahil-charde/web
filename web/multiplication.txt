@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multiplication Table</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            text-align: center;
+            padding-top: 40px;
+        }
+        #box {
+            background: white;
+            width: 280px;
+            margin: auto;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+        input {
+            padding: 8px;
+            width: 90%;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 8px 15px;
+        }
+        #result {
+            margin-top: 15px;
+            text-align: left;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Multiplication Table Generator</h2>
+
+<div id="box">
+    <input type="number" id="num" placeholder="Enter a number">
+    <br>
+    <button onclick="generateTable()">Generate</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function generateTable() {
+    var n = document.getElementById("num").value;
+    var output = "";
+
+    for (var i = 1; i <= 10; i++) {
+        output += n + " x " + i + " = " + (n * i) + "<br>";
+    }
+
+    document.getElementById("result").innerHTML = output;
+}
+</script>
+
+</body>
+</html>

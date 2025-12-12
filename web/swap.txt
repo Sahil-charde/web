@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Swap Numbers</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            text-align: center;
+            padding-top: 40px;
+        }
+        #box {
+            background: white;
+            width: 260px;
+            margin: auto;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+        input {
+            padding: 8px;
+            width: 90%;
+            margin-top: 8px;
+        }
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+        }
+        #result {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Swap Two Numbers</h2>
+
+<div id="box">
+    <input type="number" id="a" placeholder="Enter first number">
+    <input type="number" id="b" placeholder="Enter second number"><br>
+
+    <button onclick="swapNumbers()">Swap</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function swapNumbers() {
+    var x = parseFloat(document.getElementById("a").value);
+    var y = parseFloat(document.getElementById("b").value);
+
+    // Swap without third variable
+    x = x + y;
+    y = x - y;
+    x = x - y;
+
+    document.getElementById("result").innerHTML =
+        "After Swap:<br>A = " + x + "<br>B = " + y;
+}
+</script>
+
+</body>
+</html>

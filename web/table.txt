@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Timetable</title>
+
+    <style>
+        table {
+            width: 70%;
+            margin: auto;
+            border-collapse: collapse;
+            font-family: Arial;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        caption {
+            margin-bottom: 10px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <table>
+        <caption>College Timetable</caption>
+
+        <tr>
+            <th>Day</th>
+            <th>9–10 AM</th>
+            <th>10–11 AM</th>
+            <th>11–12 PM</th>
+            <th>1–2 PM</th>
+            <th>2–3 PM</th>
+        </tr>
+
+        <tr>
+            <td>Monday</td>
+            <td>Maths</td>
+            <td>Physics</td>
+            <td>DSA</td>
+            <td>Break</td>
+            <td>LAB</td>
+        </tr>
+
+        <tr>
+            <td>Tuesday</td>
+            <td>DSA</td>
+            <td>Maths</td>
+            <td>English</td>
+            <td>Break</td>
+            <td>Python</td>
+        </tr>
+
+        <tr>
+            <td>Wednesday</td>
+            <td>DBMS</td>
+            <td>Maths</td>
+            <td>DSA</td>
+            <td>Break</td>
+            <td>LAB</td>
+        </tr>
+
+        <tr>
+            <td>Thursday</td>
+            <td>English</td>
+            <td>DBMS</td>
+            <td>Maths</td>
+            <td>Break</td>
+            <td>Python</td>
+        </tr>
+
+        <tr>
+            <td>Friday</td>
+            <td>DSA</td>
+            <td>Physics</td>
+            <td>DBMS</td>
+            <td>Break</td>
+            <td>Sports</td>
+        </tr>
+
+    </table>
+
+</body>
+</html>

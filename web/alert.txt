@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Dialog Example</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            text-align: center;
+            padding-top: 40px;
+        }
+        h2 {
+            background: #333;
+            color: white;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+        #result {
+            margin-top: 20px;
+            background: white;
+            width: 300px;
+            padding: 15px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 6px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+            font-size: 18px;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Dialog Box Example</h2>
+
+<div id="result"></div>
+
+<script>
+// ALERT example
+alert("Welcome! This is an alert message.");
+
+// PROMPT example
+var name = prompt("Enter your name:");
+document.getElementById("result").innerHTML = "Your name: " + name + "<br><br>";
+
+// CONFIRM example
+var choice = confirm("Do you want to continue?");
+if (choice) {
+    document.getElementById("result").innerHTML += "You clicked: OK";
+} else {
+    document.getElementById("result").innerHTML += "You clicked: Cancel";
+}
+</script>
+
+</body>
+</html>

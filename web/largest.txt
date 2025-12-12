@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Largest Number</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            text-align: center;
+            padding-top: 40px;
+        }
+        #box {
+            background: white;
+            width: 280px;
+            margin: auto;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+        input {
+            width: 90%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 8px 15px;
+        }
+        #result {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Find Largest Number</h2>
+
+<div id="box">
+    <input type="number" id="a" placeholder="Enter first number">
+    <input type="number" id="b" placeholder="Enter second number">
+    <input type="number" id="c" placeholder="Enter third number">
+
+    <button onclick="findLargest()">Check Largest</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function findLargest() {
+    var x = parseFloat(document.getElementById("a").value);
+    var y = parseFloat(document.getElementById("b").value);
+    var z = parseFloat(document.getElementById("c").value);
+
+    var largest = Math.max(x, y, z);
+
+    document.getElementById("result").innerHTML =
+        "Largest Number = " + largest;
+}
+</script>
+
+</body>
+</html>

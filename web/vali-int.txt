@@ -1,0 +1,104 @@
+index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Details</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            padding: 20px; 
+        }
+        .customer {
+            border: 1px solid #ccc;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            background: #f9f9f9;
+        }
+        .name {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .email, .phone, .address {
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Customer List</h2>
+
+<div id="output">Loading...</div>
+
+<script>
+    fetch("customer.xml")
+        .then(response => response.text())
+        .then(str => (new DOMParser()).parseFromString(str, "text/xml"))
+        .then(data => {
+            const customers = data.getElementsByTagName("customer");
+            let html = "";
+
+            for (let c of customers) {
+                const name = c.getElementsByTagName("name")[0].textContent;
+                const email = c.getElementsByTagName("email")[0].textContent;
+                const phone = c.getElementsByTagName("phone")[0].textContent;
+                const address = c.getElementsByTagName("address")[0].textContent;
+
+                html += `
+                    <div class="customer">
+                        <div class="name">${name}</div>
+                        <div class="email">Email: ${email}</div>
+                        <div class="phone">Phone: ${phone}</div>
+                        <div class="address">Address: ${address}</div>
+                    </div>
+                `;
+            }
+            document.getElementById("output").innerHTML = html;
+        })
+        .catch(err => {
+            document.getElementById("output").textContent =
+                "Error loading XML. If using Chrome, run with a local server.";
+        });
+</script>
+
+</body>
+</html>
+
+customer.xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE customers [
+    <!ELEMENT customers (customer+)>
+    <!ELEMENT customer (name, email, phone, address)>
+    <!ATTLIST customer id ID #REQUIRED>
+
+    <!ELEMENT name (#PCDATA)>
+    <!ELEMENT email (#PCDATA)>
+    <!ELEMENT phone (#PCDATA)>
+    <!ELEMENT address (#PCDATA)>
+]>
+<customers>
+    <customer id="c1">
+        <name>Yash Nimje</name>
+        <email>yash@example.com</email>
+        <phone>9876543210</phone>
+        <address>Nagpur, Maharashtra</address>
+    </customer>
+
+    <customer id="c2">
+        <name>Rahul Sharma</name>
+        <email>rahul.sharma@example.com</email>
+        <phone>9123456780</phone>
+        <address>Pune, Maharashtra</address>
+    </customer>
+
+    <customer id="c3">
+        <name>Priya Verma</name>
+        <email>priya.verma@example.com</email>
+        <phone>9988776655</phone>
+        <address>Mumbai, Maharashtra</address>
+    </customer>
+</customers>
+
